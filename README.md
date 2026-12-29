@@ -72,6 +72,12 @@ Start a local HTTP server for testing your built site. Remember to build your si
 npm run serve
 ```
 
+### Deployment
+
+The site is deployed to GitHub Pages on every push to `main`, at https://marcobiedermann.github.io/gatsby-blog/. Links from the previous Netlify deployment at the domain root (e.g. `/blog/...`) no longer resolve; use the `/gatsby-blog/` prefix instead.
+
+Production builds for GitHub Pages set `PATH_PREFIX_ENABLED=true`, which applies the `/gatsby-blog` path prefix. Local development does not.
+
 ## License
 
 [MIT](LICENSE) © [Marco Biedermann](https://github.com/marcobiedermann)

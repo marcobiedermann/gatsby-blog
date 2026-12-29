@@ -12,10 +12,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  ci:
-    uses: marcobiedermann/actions/.github/workflows/ci.yml@main
-    secrets: inherit
-
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -23,12 +19,6 @@ jobs:
     steps:
       - uses: marcobiedermann/actions/.github/actions/checkout@main
       - uses: marcobiedermann/actions/.github/actions/setup-node@main
-
-      - uses: actions/cache@v4
-        with:
-          path: .cache
-          key: gatsby-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-          restore-keys: gatsby-${{ runner.os }}-
 
       - name: 🔋 Install
         run: npm ci
@@ -42,15 +32,15 @@ jobs:
           PATH_PREFIX_ENABLED: "true"
 
       - uses: actions/configure-pages@v6
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
 
       - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: public
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     permissions:
       pages: write

@@ -32,7 +32,7 @@ jobs:
         run: npm run lint
 
       - name: 🛠️ Building
-        run: npm run build
+        run: npm run build -- --prefix-paths
         env:
           PATH_PREFIX_ENABLED: "true"
 

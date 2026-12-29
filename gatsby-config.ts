@@ -2,6 +2,8 @@ import type { GatsbyConfig } from 'gatsby';
 import { resolve } from 'path';
 
 const config: GatsbyConfig = {
+  pathPrefix:
+    process.env.PATH_PREFIX_ENABLED === 'true' ? '/gatsby-blog' : undefined,
   siteMetadata: {
     author: '@gatsbyjs',
     description:

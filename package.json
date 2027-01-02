@@ -8,7 +8,7 @@
     "@fontsource/montserrat": "^6.0.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.23",
-    "gatsby": "^5.16.2",
+    "gatsby": "^5.16.5",
     "gatsby-plugin-image": "^3.16.1",
     "gatsby-plugin-manifest": "^5.17.0",
     "gatsby-plugin-offline": "^6.16.1",
